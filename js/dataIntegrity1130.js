@@ -1,7 +1,7 @@
 import {installRuntimeOwnership1100,ownEvent1100,schedule1100} from './runtimeOwnership1100.js';
 import {dedupeTransactions1206,recoveryManifest1207,diagnosticsBundle1208,moneyReconciliation1205,validateContract1202,deadlineConflicts1203} from '../lib/os-recovery1202.js';
 import {ticketIdentity1188,reconcileQuantity1190,payoutReconciliation1192,transferDeadline1193} from '../lib/ticket-integrity1188.js';
-import {coordinatorIntake1215,coordinatorFinancialSummary1215} from '../lib/coordinator-integrity1215.js';
+import {coordinatorIntake1215,coordinatorFinancialSummary1215} from '../lib/coordinator-integrity.js';
 
 const RECOVERY_KEY='kamil-os-recovery-1130';
 const OWNER='data.integrity1130';

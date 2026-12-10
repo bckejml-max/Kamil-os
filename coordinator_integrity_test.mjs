@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { coordinatorIntake1215, coordinatorFinancialSummary1215, splitFinancialTypes1215, validateCoordinatorRow1215 } from './lib/coordinator-integrity1215.js';
+import { coordinatorIntake1215, coordinatorFinancialSummary1215, splitFinancialTypes1215, validateCoordinatorRow1215 } from './lib/coordinator-integrity.js';
 
 const valid = { id: 'viagogo-661085944', deadline: '2026-12-16', financial_impact_czk: 6150 };
 assert.equal(validateCoordinatorRow1215(valid).ok, true);
