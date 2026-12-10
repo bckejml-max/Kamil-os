@@ -1740,7 +1740,7 @@ html[data-visual-polish745="1"] .os741-data .row-actions .btn{font-size:10px;pad
  html[data-visual-polish745="1"] .os1600-home>.os741-ignore,html[data-visual-polish745="1"] .os1600-home>.os741-data{grid-column:1/-1}
 }
 @media(min-width:1800px){html[data-visual-polish745="1"] .os2-main{width:100%!important;max-width:none!important}}
-@media(max-width:760px){html[data-visual-polish745="1"] .os2-main{padding:18px 12px 126px!important}.os1600-home{width:100%!important}}
+@media(max-width:760px){html[data-visual-polish745="1"] .os2-main{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:18px 12px 126px!important}.os1600-home{width:100%!important}}
 
 /* OS738.1 — daily usability batch 1 (20 fixes). */
 .os1600-next{
