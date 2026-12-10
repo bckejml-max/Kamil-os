@@ -15,7 +15,7 @@ const report={
  e2e:rows.filter(x=>/^e2e_.*\.spec\.mjs$/.test(path.basename(x.path))).length,
  guards:rows.filter(x=>/guard.*\.mjs$/.test(path.basename(x.path))).length,
  numberedRuntime:rows.filter(x=>/\d{3,}/.test(path.basename(x.path))&&/\.(?:js|css|mjs)$/.test(x.path)).length,
- canonicalCssBytes:rows.find(x=>x.path==='os-canonical.css')?.size||0
+ canonicalCssBytes:Buffer.byteLength(fs.readFileSync('os-canonical.css','utf8').replaceAll('\r\n','\n'),'utf8')
 };
 const output=JSON.stringify(report,null,2)+'\n';
 if(process.argv.includes('--check')){assert.equal(fs.readFileSync('repo-health.json','utf8'),output,'repo-health.json is stale; run npm run build:repo-health');console.log('repo health snapshot PASS · '+report.totalFiles+' files')}else{fs.writeFileSync('repo-health.json',output);console.log('repo health snapshot updated')}
