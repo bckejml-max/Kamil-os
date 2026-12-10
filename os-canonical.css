@@ -1717,7 +1717,7 @@ html[data-os1500="1"] .os1500-primary-label.good:before{background:var(--os1500-
 }
 
 /* OS redesign — final canonical layout overrides. */
-html[data-visual-polish745="1"] .os2-main{width:100%!important;max-width:none!important;padding:26px 40px 72px!important}
+html[data-visual-polish745="1"] .os2-main{width:min(1160px,100%)!important;max-width:1160px!important;padding:26px 40px 72px!important}
 html[data-visual-polish745="1"] .os1600-home,html[data-visual-polish745="1"] .pr1300-shell,html[data-visual-polish745="1"] .ux64-page{width:min(1680px,100%)!important;margin:0 auto!important}
 html[data-visual-polish745="1"] .os1600-home{grid-template-columns:minmax(0,1.35fr) minmax(360px,.65fr)!important;gap:14px!important}
 html[data-visual-polish745="1"] .os1600-home>.os1600-head,html[data-visual-polish745="1"] .os1600-home>.os1600-summary,html[data-visual-polish745="1"] .os1600-home>.os1600-next,html[data-visual-polish745="1"] .os1600-home>.os1600-later,html[data-visual-polish745="1"] .os1600-home>.os1600-section,html[data-visual-polish745="1"] .os1600-home>.os741-review{grid-column:1/-1}
@@ -1739,6 +1739,7 @@ html[data-visual-polish745="1"] .os741-data .row-actions .btn{font-size:10px;pad
  html[data-visual-polish745="1"] .os1600-home{grid-template-columns:1fr!important}
  html[data-visual-polish745="1"] .os1600-home>.os741-ignore,html[data-visual-polish745="1"] .os1600-home>.os741-data{grid-column:1/-1}
 }
+@media(min-width:1800px){html[data-visual-polish745="1"] .os2-main{width:100%!important;max-width:none!important}}
 @media(max-width:760px){html[data-visual-polish745="1"] .os2-main{padding:18px 12px 126px!important}.os1600-home{width:100%!important}}
 
 /* OS738.1 — daily usability batch 1 (20 fixes). */
