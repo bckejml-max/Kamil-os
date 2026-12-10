@@ -13,6 +13,7 @@ import {insuranceCenter} from './insurance25.js';
 import {isPersonalScope527} from './personalScope527.js';
 import {ownEvent1100} from './runtimeOwnership1100.js';
 import {buildActionTruth741} from './actionTruthEngine.js';
+import {loadDataHubs} from './cloud.js';
 import {modal} from './utils.js';
 
 const OWNER='today.os2000';
@@ -88,7 +89,7 @@ function truthIgnore741(truth){
 function truthData741(truth){
  if(!truth.staleSources.length&&!truth.conflicts.length)return'';
  const rows=[...truth.conflicts.map(x=>({title:x.title,detail:x.detail,route:x.route,tone:'bad'})),...truth.staleSources.map(x=>({title:x.label+' potřebuje obnovit',detail:x.updatedAt?'Poslední potvrzená aktualizace '+new Date(x.updatedAt).toLocaleDateString('cs-CZ')+'.':'Chybí potvrzený čas aktualizace.',route:x.route,tone:'warn'}))].slice(0,6);
- return '<section class="os1600-section os741-data"><div class="os1600-section-head"><div><span class="os1400-kicker">Datová jistota</span><h2>'+truth.conflicts.length+' konfliktů · '+truth.staleSources.length+' zastaralých zdrojů</h2></div><span>OS nic nedohaduje</span></div><div class="os1400-list">'+rows.map(x=>'<button type="button" class="os1400-row" data-today1300-nav="'+esc(x.route||'today')+'"><div><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></div><div class="os1400-side '+x.tone+'">zkontrolovat →</div></button>').join('')+'</div></section>';
+ return '<section class="os1600-section os741-data"><div class="os1600-section-head"><div><span class="os1400-kicker">Datová jistota</span><h2>'+truth.conflicts.length+' konfliktů · '+truth.staleSources.length+' zastaralých zdrojů</h2></div><div class="row-actions"><span>OS nic nedohaduje</span><button type="button" class="btn" data-today741-refresh>Obnovit přehled</button></div></div><div class="os1400-list">'+rows.map(x=>'<button type="button" class="os1400-row" data-today1300-nav="'+esc(x.route||'today')+'"><div><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></div><div class="os1400-side '+x.tone+'">zkontrolovat →</div></button>').join('')+'</div></section>';
 }
 function truthReview741(truth){
  const c=truth.dailyClose,w=truth.weeklyReview,b=truth.backupHealth;
@@ -126,6 +127,15 @@ function render(){
   ownEvent1100(OWNER,host,'click',async e=>{
    const explain=e.target.closest('[data-today741-explain]');
    if(explain){const action=host.__truth741?.actions?.find(x=>String(x.id)===String(explain.dataset.today741Explain));if(action){await modal('Proč to vidím?',`<div class="card"><div class="eyebrow">ACTION ENGINE 741</div><h2>${esc(action.title)}</h2><p class="muted">${esc(action.detail||'')}</p><div class="row"><span>Priorita</span><b>${Number(action.score||0)}</b></div><div class="row"><span>Zdroj</span><b>${esc(action.source||action.route||'OS')}</b></div><div class="row"><span>Důvod</span><b>${esc(action.why||'otevřená položka')}</b></div>${action.dueAt?'<div class="row"><span>Termín</span><b>'+esc(new Date(action.dueAt).toLocaleString('cs-CZ'))+'</b></div>':''}${action.moneyImpactCzk?'<div class="row"><span>Finanční dopad</span><b>'+money(action.moneyImpactCzk)+'</b></div>':''}</div>`,[{label:'Otevřít sekci',value:'open',primary:true},{label:'Zavřít',value:null}]).then(choice=>{if(choice==='open')window.dispatchEvent(new CustomEvent('kamil:navigate',{detail:action.route||'today'}))})}return}
+   const refresh=e.target.closest('[data-today741-refresh]');
+   if(refresh){
+    if(refresh.disabled)return;
+    refresh.disabled=true;
+    const label=refresh.textContent;
+    refresh.textContent='Obnovuji…';
+    try{await loadDataHubs()}finally{refresh.disabled=false;refresh.textContent=label;render()}
+    return
+   }
    if(e.target.closest('[data-today1300-insurance]')){openInsuranceCenter();return}
    const personalButton=e.target.closest('[data-today1300-personal]');
    if(personalButton){const action=personalDailyAssistant650(store.get()).top.find(x=>String(x.id)===personalButton.dataset.today1300Personal);if(action){const {openPersonalAction641}=await import('./personalActionExecution641.js');await openPersonalAction641(action);render()}return}
