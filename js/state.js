@@ -20,6 +20,7 @@ const blank=()=>({
  debtBook:{items:[],review:[]},
  personalAdmin:{items:[]},familyHome:{members:[]},personalSettings:{maskSensitive:true,notificationMode:'IMPORTANT'},emergencyFile:{contacts:[],assets:[]},
  personalInbox:{items:[]},assetBook:{items:[]},personalGoals:{items:[]},
+ coordinatorBook:{outputs:[],processedIds:[],lastIntakeAt:null,version:'1215'},
  personalSpending:{transactions:[]},importCenter:{history:[]},netWorthBook:{items:[],history:[]},trash:{items:[]},
  inbox:[],delegations:[],learning:{typeBias:{},feedback:[]},
  ui:{},audit:[],undo:[]
@@ -59,6 +60,7 @@ export function migrate(input){
  s.personalSettings={maskSensitive:true,notificationMode:'IMPORTANT',...(s.personalSettings||{})};
  s.emergencyFile={contacts:[],assets:[],...(s.emergencyFile||{})};s.emergencyFile.contacts=Array.isArray(s.emergencyFile.contacts)?s.emergencyFile.contacts:[];s.emergencyFile.assets=Array.isArray(s.emergencyFile.assets)?s.emergencyFile.assets:[];
  s.personalInbox={items:[],...(s.personalInbox||{})};s.personalInbox.items=Array.isArray(s.personalInbox.items)?s.personalInbox.items:[];
+ s.coordinatorBook={outputs:[],processedIds:[],lastIntakeAt:null,version:'1215',...(s.coordinatorBook||{})};s.coordinatorBook.outputs=Array.isArray(s.coordinatorBook.outputs)?s.coordinatorBook.outputs:[];s.coordinatorBook.processedIds=Array.isArray(s.coordinatorBook.processedIds)?s.coordinatorBook.processedIds:[];
  s.assetBook={items:[],...(s.assetBook||{})};s.assetBook.items=Array.isArray(s.assetBook.items)?s.assetBook.items:[];
  s.personalGoals={items:[],...(s.personalGoals||{})};s.personalGoals.items=Array.isArray(s.personalGoals.items)?s.personalGoals.items:[];
  s.personalSpending={transactions:[],...(s.personalSpending||{})};s.personalSpending.transactions=Array.isArray(s.personalSpending.transactions)?s.personalSpending.transactions:[];
