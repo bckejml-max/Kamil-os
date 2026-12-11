@@ -4,9 +4,9 @@ const INSURANCE_MASTER_ID_1336='insurance-registry-2026-09-25-v2';
 
 const DAY=86400000;
 const A=v=>Array.isArray(v)?v:[];
-const ts=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:null};
-const latest=(...values)=>values.map(ts).filter(Number.isFinite).sort((a,b)=>b-a)[0]||null;
-const latestFrom=(rows=[],keys=['updatedAt','asOf','createdAt'])=>latest(...A(rows).flatMap(x=>keys.map(k=>x?.[k])));
+const ts=v=>{const n=typeof v==='number'?v:Date.parse(v??'');return Number.isFinite(n)&&Math.abs(n)<=8.64e15?n:null};
+const latest=(...values)=>values.reduce((best,value)=>{const at=ts(value);return at===null?best:best===null||at>best?at:best},null);
+const latestFrom=(rows=[],keys=['updatedAt','asOf','createdAt'])=>A(rows).reduce((best,row)=>keys.reduce((at,key)=>latest(at,row?.[key]),best),null);
 const hasRows=v=>A(v).length>0;
 const hasObjectValues=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length>0;
 
@@ -56,7 +56,7 @@ export function sourceFreshness741(s={},now=Date.now()){
   const expectedMaster=s.meta?.expectedMasterIds?.[key]||null;
   const masterOk=!expectedMaster||!masterConnected||String(masterActual)===String(expectedMaster);
   const missing=!available,stale=available&&(ageDays===null||ageDays>cfg.staleAfterDays);
-  return {key,...cfg,available,missing,updatedAt:at?new Date(at).toISOString():null,ageDays,stale,masterOk,masterConnected,masterActual,expectedMaster,confidence:!masterOk?'conflict':missing?'missing':stale?'stale':'fresh'};
+  return {key,...cfg,available,missing,updatedAt:at===null?null:new Date(at).toISOString(),ageDays,stale,masterOk,masterConnected,masterActual,expectedMaster,confidence:!masterOk?'conflict':missing?'missing':stale?'stale':'fresh'};
  });
 }
 export function masterConflicts741(s={}){
