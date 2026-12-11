@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {sourceFreshness741} from './js/dataSourceRegistry.js';
 
 const read=p=>fs.readFileSync(p,'utf8');
 const truth=read('js/actionTruthEngine.js'),sources=read('js/dataSourceRegistry.js'),today=read('js/todayPage2000.js'),app=read('js/app.js'),runtime=read('js/viewRuntime41.js'),state=read('js/state.js'),money=read('js/moneyOverview.js'),tickets=read('js/ticketOverview.js'),betting=read('js/bettingOverview.js'),property=read('js/propertyPage1300.js'),work=read('js/workPage1300.js'),docs=read('js/documentsPage141.js'),search=read('js/globalSearch.js'),pkg=JSON.parse(read('package.json')),release=read('js/releaseMeta.js'),sw=read('sw.js');
@@ -28,4 +29,33 @@ assert.match(docs,/Pojištění · radar 90 dní/);assert.match(docs,/Datová in
 
 for(const p of ['scripts/architecture-budget.mjs','scripts/repo-debt-report.mjs','repo-health.json','e2e_action_truth.spec.mjs','e2e_visual_regression.spec.mjs','visual-baseline.json','backup_guard_test.mjs'])assert.ok(fs.existsSync(p),'OS746 artifact missing '+p);
 assert.match(pkg.scripts['test:structural'],/architecture-budget/);assert.match(pkg.scripts['test:structural'],/repo-debt-report/);assert.match(pkg.scripts['test:e2e'],/e2e_action_truth\.spec\.mjs/);assert.match(pkg.scripts['test:e2e'],/e2e_visual_regression\.spec\.mjs/);assert.match(pkg.scripts['test:structural'],/backup_guard_test\.mjs/);
+
+const now=Date.parse('2026-01-20T12:00:00Z'),freshAt='2026-01-19T12:00:00Z',oldAt='2025-01-01T00:00:00Z',item={updatedAt:freshAt};
+const freshnessCases=[
+ ['tickets',{ticketBook:{items:[item]}}],
+ ['betting',{bettingLedger:{bets:[item]}}],
+ ['insurance',{personalAdmin:{items:[{...item,category:'INSURANCE'}]}}],
+ ['money',{personalSpending:{transactions:[item]}}],
+ ['property',{propertyBook:{candidates:[item]}}],
+ ['work',{projects:[item]}],
+ ['calendar',{calendar:{events:[item]}}],
+ ['personal',{tasks:[item]}]
+];
+for(const [key,fixture] of freshnessCases){
+ const row=sourceFreshness741(fixture,now).find(x=>x.key===key);
+ assert.equal(row.confidence,'fresh',key+' must retain nested record freshness');
+ assert.equal(row.updatedAt,'2026-01-19T12:00:00.000Z');
+ assert.equal(row.ageDays,1);
+}
+const ticketFreshness=fixture=>sourceFreshness741(fixture,now).find(x=>x.key==='tickets');
+assert.equal(ticketFreshness({ticketBook:{updatedAt:oldAt,items:[item]}}).ageDays,1);
+assert.equal(ticketFreshness({ticketBook:{items:[{updatedAt:oldAt}]}}).confidence,'stale');
+assert.equal(ticketFreshness({ticketBook:{items:[{updatedAt:oldAt}]}}).updatedAt,'2025-01-01T00:00:00.000Z');
+assert.equal(ticketFreshness({}).confidence,'missing');
+assert.equal(ticketFreshness({ticketBook:{items:[{updatedAt:'invalid'}]}}).confidence,'stale');
+assert.equal(ticketFreshness({ticketBook:{items:[{updatedAt:'invalid'}]}}).updatedAt,null);
+assert.equal(ticketFreshness({ticketBook:{items:[{updatedAt:1e20}]}}).updatedAt,null);
+assert.equal(ticketFreshness({ticketBook:{items:[{updatedAt:0}]}}).updatedAt,'1970-01-01T00:00:00.000Z');
+assert.equal(ticketFreshness({ticketBook:{items:Array.from({length:50000},()=>item)}}).ageDays,1);
+
 console.log('OS746 Action Truth + integrity contract PASS');
